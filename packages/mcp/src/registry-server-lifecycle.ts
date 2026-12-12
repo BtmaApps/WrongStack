@@ -56,8 +56,17 @@ export async function start(
   options?: MCPStartOptions,
 ): Promise<void> {
   if (cfg.enabled === false) {
-    if (host.servers.has(cfg.name)) {
+    const existing = host.servers.get(cfg.name);
+    if (existing) {
+      const expectedGeneration = (existing.startupGeneration ?? 0) + 2;
       await host.stop(cfg.name);
+      if (
+        host.servers.has(cfg.name) &&
+        (host.servers.get(cfg.name) !== existing ||
+          existing.startupGeneration !== expectedGeneration)
+      ) {
+        return;
+      }
     }
     host.markDisabled(cfg);
     return;
@@ -319,7 +328,14 @@ export async function restart(
     throw new Error(`MCP restart config names "${nextCfg.name}", expected "${name}"`);
   }
   if (nextCfg?.enabled === false) {
+    const expectedGeneration = (slot.startupGeneration ?? 0) + 2;
     await host.stop(name);
+    if (
+      host.servers.has(name) &&
+      (host.servers.get(name) !== slot || slot.startupGeneration !== expectedGeneration)
+    ) {
+      return;
+    }
     host.markDisabled(nextCfg);
     return;
   }
