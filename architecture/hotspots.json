@@ -266,6 +266,10 @@
       "lines": 785,
       "relativeImports": 1
     },
+    "packages/tools/src/patch.ts": {
+      "lines": 735,
+      "relativeImports": 2
+    },
     "packages/tools/src/process-registry.ts": {
       "lines": 758,
       "relativeImports": 3

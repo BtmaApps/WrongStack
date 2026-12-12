@@ -409,10 +409,52 @@ function extractDiffTargets(patch: string): DiffTarget[] {
   // Cap each name at 4096 chars to prevent maliciously long lines from
   // causing regex backtracking issues in large patches. Strips optional
   // tab-prefixed timestamp suffixes that some diff tools emit.
+  const unescapeCQuoted = (quoted: string): string => {
+    const bytes: number[] = [];
+    for (let i = 0; i < quoted.length; i++) {
+      const ch = quoted[i]!;
+      if (ch === '\\' && i + 1 < quoted.length) {
+        const next = quoted[i + 1]!;
+        if (next >= '0' && next <= '7') {
+          let oct = next;
+          let j = i + 2;
+          while (j < quoted.length && oct.length < 3 && quoted[j]! >= '0' && quoted[j]! <= '7') {
+            oct += quoted[j]!;
+            j++;
+          }
+          bytes.push(Number.parseInt(oct, 8) & 0xff);
+          i = j - 1;
+          continue;
+        }
+        const escMap: Record<string, number> = {
+          a: 0x07,
+          b: 0x08,
+          f: 0x0c,
+          n: 0x0a,
+          r: 0x0d,
+          t: 0x09,
+          v: 0x0b,
+          '\\': 0x5c,
+          '"': 0x22,
+        };
+        if (Object.hasOwn(escMap, next)) {
+          bytes.push(escMap[next]!);
+          i++;
+          continue;
+        }
+      }
+      const encoded = Buffer.from(ch, 'utf8');
+      for (const b of encoded) bytes.push(b);
+    }
+    return Buffer.from(bytes).toString('utf8');
+  };
+
   const clean = (raw: string | undefined): string => {
     if (!raw) return '';
     let s = (raw.length > 4096 ? raw.slice(0, 4096) : raw).trim();
-    if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    if (s.startsWith('"') && s.endsWith('"') && s.length >= 2) {
+      s = unescapeCQuoted(s.slice(1, -1)).trim();
+    } else if (s.startsWith("'") && s.endsWith("'") && s.length >= 2) {
       s = s.slice(1, -1).trim();
     }
     return s;
