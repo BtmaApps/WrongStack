@@ -1,6 +1,6 @@
 # Architecture Health Report
 
-**Generated:** 2026-12-12T18:19:44.984Z
+**Generated:** 2026-12-12T18:21:19.557Z
 **Scope:** packages, apps; excluded: website
 
 ## Summary
@@ -10,7 +10,7 @@
 | Workspace packages | 52 |
 | Production source files | 6990 |
 | Production source lines | 1448558 |
-| Test files | 6955 |
+| Test files | 6956 |
 | Workspace dependency edges | 274 |
 | Relative module edges | 20700 |
 | Non-command slash imports | 0 |
@@ -27,7 +27,7 @@ PASS — no blocking architecture-health errors.
 
 | Package | Sources | Tests | Workspace dependencies |
 |---|---:|---:|---|
-| @wrongstack/acp | 75 | 107 | @wrongstack/contracts, @wrongstack/coordination, @wrongstack/core, @wrongstack/primitives |
+| @wrongstack/acp | 75 | 108 | @wrongstack/contracts, @wrongstack/coordination, @wrongstack/core, @wrongstack/primitives |
 | @wrongstack/agent-catalog | 45 | 23 | @wrongstack/contracts, @wrongstack/persistence, @wrongstack/primitives |
 | @wrongstack/bench | 34 | 72 | @wrongstack/core |
 | @wrongstack/browser-tools | 14 | 30 | @wrongstack/contracts, @wrongstack/core, @wrongstack/primitives |

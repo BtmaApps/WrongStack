@@ -458,7 +458,7 @@ export class ACPSession {
     const session = new ACPSession(opts, transport);
     session.transportOff = transport.onMessage((msg) => session.handleMessage(msg));
     transport.onClose?.((reason) => {
-      if (!session.closed) rejectPendingRequests(session.pending, reason);
+      rejectPendingRequests(session.pending, reason);
       void session.close();
     });
 
