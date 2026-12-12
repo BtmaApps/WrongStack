@@ -144,7 +144,8 @@ export function isTokenExpired(
   if (expiresAt === undefined) return false;
   const parsed = Date.parse(expiresAt);
   if (!Number.isFinite(parsed)) return false;
-  return at >= parsed - Math.max(0, clockSkewMs);
+  const skew = Number.isFinite(clockSkewMs) ? Math.max(0, clockSkewMs) : 0;
+  return at >= parsed + skew;
 }
 
 /**
