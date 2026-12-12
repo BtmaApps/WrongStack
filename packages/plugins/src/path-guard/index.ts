@@ -92,6 +92,18 @@ export function isSymlinkEscape(path: string, cwd?: string): boolean {
   try {
     real = realpathSync(abs);
   } catch {
+    // First check if `abs` itself is a dangling symlink pointing outside the root.
+    try {
+      const leafStat = lstatSync(abs);
+      if (leafStat.isSymbolicLink()) {
+        const linkTarget = resolve(dirname(abs), readlinkSync(abs));
+        return cwd !== undefined
+          ? !withinBaseRoot(realBase, linkTarget)
+          : !withinProject(linkTarget);
+      }
+    } catch {
+      // `abs` genuinely does not exist; fall through to nearest existing ancestor.
+    }
     // ENOENT for a not-yet-existing leaf: canonicalize the nearest existing
     // ancestor. The non-existing tail cannot introduce an escape — `abs`
     // already passed the lexical withinProject check, so plain tail segments

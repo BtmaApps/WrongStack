@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T15:45:45.478Z",
+  "generatedAt": "2026-12-12T18:19:44.984Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,8 +13,8 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6954,
-    "sourceLines": 1448546,
+    "testFiles": 6955,
+    "sourceLines": 1448558,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
@@ -764,7 +764,7 @@
       "name": "@wrongstack/plugins",
       "dir": "packages/plugins",
       "sourceFiles": 171,
-      "testFiles": 179,
+      "testFiles": 180,
       "workspaceDependencies": [
         "@wrongstack/contracts",
         "@wrongstack/coordination",
@@ -782,7 +782,7 @@
         {
           "path": "packages/plugins/tsconfig.test.json",
           "error": null,
-          "testFiles": 179
+          "testFiles": 180
         }
       ]
     },
@@ -23693,6 +23693,12 @@
       },
       {
         "file": "packages/plugins/tests/notify-hub.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/plugins/tests/path-guard-dangling-leaf.test.ts",
         "projects": [
           "root-node"
         ]
