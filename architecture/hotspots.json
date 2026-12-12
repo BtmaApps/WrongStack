@@ -195,8 +195,8 @@
       "relativeImports": 6
     },
     "packages/project-surfaces/src/loom/LoomChat.tsx": {
-      "lines": 722,
-      "relativeImports": 6
+      "lines": 723,
+      "relativeImports": 7
     },
     "packages/project-surfaces/src/office/campus/CampusStationContent.tsx": {
       "lines": 731,

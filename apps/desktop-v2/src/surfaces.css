@@ -156,6 +156,54 @@
   scrollbar-width: auto;
 }
 
+/* Desktop's @theme inline compiles utilities, but Loom's inline node styles and SVG
+   routes also need the WebUI color variables at runtime, inside the active palette. */
+.project-loom .react-flow {
+  --color-card: hsl(var(--card));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-info: hsl(var(--info));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-destructive: hsl(var(--destructive));
+
+  --xy-background-color: hsl(var(--background));
+  --xy-background-pattern-color: hsl(var(--muted-foreground) / 0.3);
+  --xy-handle-background-color: var(--color-muted-foreground);
+  --xy-handle-border-color: var(--color-card);
+  --xy-connectionline-stroke: var(--color-primary);
+  --xy-controls-button-background-color: var(--color-card);
+  --xy-controls-button-background-color-hover: hsl(var(--muted));
+  --xy-controls-button-color: var(--color-foreground);
+  --xy-controls-button-color-hover: var(--color-primary);
+  --xy-controls-button-border-color: var(--color-border);
+  --xy-controls-box-shadow:
+    0 0 0 1px var(--color-border), 0 2px 6px hsl(var(--shadow-color) / 0.12);
+}
+
+.project-loom .react-flow__node {
+  box-shadow: 0 2px 4px hsl(var(--shadow-color) / 0.1);
+}
+.project-loom .react-flow__node.selectable:is(.selected, :focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.project-loom .react-flow__handle.connectable {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-card);
+}
+.project-loom .react-flow__edge-path {
+  stroke-linejoin: round;
+}
+.project-loom .react-flow__edge-text {
+  font-weight: 500;
+}
+
 /* Kanban columns are fixed 180/310 px in the shared board; the desktop has the sidebar's width
    less room than the WebUI, so the fifth column was cut off. Let them share the row instead. */
 .ws-surfaces .ws-kanban-column.w-\[180px\] {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T10:08:54.818Z",
+  "generatedAt": "2026-12-12T15:40:27.669Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -14,9 +14,9 @@
     "packages": 52,
     "sourceFiles": 6990,
     "testFiles": 6954,
-    "sourceLines": 1448536,
+    "sourceLines": 1448546,
     "workspaceEdges": 274,
-    "moduleEdges": 20698,
+    "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
     "runtimeModuleCycles": 0,
     "typeModuleCycles": 1,
@@ -44796,8 +44796,8 @@
     },
     {
       "file": "packages/project-surfaces/src/loom/LoomChat.tsx",
-      "lines": 722,
-      "relativeImports": 6
+      "lines": 723,
+      "relativeImports": 7
     },
     {
       "file": "packages/project-surfaces/src/office/campus/CampusStationContent.tsx",

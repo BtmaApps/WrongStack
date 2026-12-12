@@ -287,10 +287,16 @@ function border(left: string, mid: string, right: string, widths: number[]): str
 function stripInlineMarkers(text: string): string {
   // Code spans bind tighter than emphasis (CommonMark): their content is
   // literal, so `src/*.ts` keeps its `*`. Emphasis is stripped between them.
-  return text
-    .split(/(`.+?`)/)
-    .map((part, i) => (i % 2 === 1 ? part.slice(1, -1) : stripEmphasis(part)))
-    .join('');
+  // Match whole runs of equal length, just as parseCells does. A shorter
+  // run inside the span belongs to the code, not to the delimiters.
+  const spans = /(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
+  let result = '';
+  let start = 0;
+  for (const match of text.matchAll(spans)) {
+    result += stripEmphasis(text.slice(start, match.index)) + match[2];
+    start = match.index + match[0].length;
+  }
+  return result + stripEmphasis(text.slice(start));
 }
 
 /** A `*` run followed (or, closing, preceded) by whitespace is literal: `2 * 3 * 4`. */

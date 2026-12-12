@@ -253,6 +253,19 @@ describe('renderMarkdownTables', () => {
     expect(out).toContain('A|B|C');
   });
 
+  it('preserves literal backticks inside code in boxed and stacked cells', () => {
+    const input = ['| A | B |', '|---|---|', '| ``a`b`` | ok |'].join('\n');
+    expect(renderMarkdownTables(input, 80)).toContain('│ a`b │ ok  │');
+    expect(renderMarkdownTables(input, 14)).toBe('A: a`b\nB: ok');
+  });
+
+  it('only strips matching backtick runs and keeps emphasis inside code literal', () => {
+    const input = ['| A |', '|---|', '| **use** ```x``*y*``` and `z` |', '| ``open` |'].join('\n');
+    const out = renderMarkdownTables(input, 80);
+    expect(out).toContain('use x``*y* and z');
+    expect(out).toContain('``open`');
+  });
+
   it('does not split cells on unescaped pipes inside balanced inline backtick code spans', () => {
     const input = [
       '| Option | Type | Default |',

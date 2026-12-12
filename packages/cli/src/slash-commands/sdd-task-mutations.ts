@@ -123,13 +123,20 @@ export function executeSddTaskMutation(cmd: string, restJoined: string): { messa
       if (!undoTracker) {
         return { message: 'No tasks to undo.' };
       }
-      // Find the most recently completed task from transitions
       const completed = undoTracker.getAllNodes({ status: ['completed'] });
       if (completed.length === 0) {
         return { message: 'No completed tasks to undo.' };
       }
-      // Pop the last completed node (most recently completed)
-      const last = expectDefined(completed[completed.length - 1]);
+      // Transition order distinguishes completions in the same millisecond.
+      const latest = undoTracker.getTransitions().findLast(({ nodeId, to, timestamp }) => {
+        if (to !== 'completed') return false;
+        const node = undoTracker.getNode(nodeId);
+        return node?.status === 'completed' && node.completedAt === timestamp;
+      });
+      // Restored graphs can lack history. Keep the last row for ties or missing times.
+      const last = latest
+        ? expectDefined(undoTracker.getNode(latest.nodeId))
+        : completed.reduce((a, b) => ((a.completedAt ?? 0) > (b.completedAt ?? 0) ? a : b));
       undoTracker.updateNodeStatus(last.id, 'pending');
       const progress = undoTracker.getProgress();
       return {

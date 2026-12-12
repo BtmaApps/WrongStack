@@ -206,7 +206,7 @@ export function getCurrentExecutingContext(): string | null {
 /**
  * Resolve a `/sdd done|skip|fail|review <N|title>` argument to a single task
  * node. Tries a 1-based index into the given (already filtered/sorted) node
- * list first, then a bidirectional case-insensitive title-substring match.
+ * list first, then an exact case-insensitive title, then a substring in either direction.
  * Centralizes the matching the four mutation subcommands used to duplicate.
  */
 export function matchTaskNode<T extends { id: string; title: string }>(
@@ -221,6 +221,7 @@ export function matchTaskNode<T extends { id: string; title: string }>(
   }
   const q = trimmed.toLowerCase();
   return (
+    nodes.find((n) => n.title.toLowerCase() === q) ??
     nodes.find((n) => n.title.toLowerCase().includes(q) || q.includes(n.title.toLowerCase())) ??
     null
   );

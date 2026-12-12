@@ -43,7 +43,7 @@ export const ProjectLoom = memo(function ProjectLoom({
 
   return (
     <SurfaceFrame host={surface.host} confirm={confirm} fill>
-      <LoomSurface />
+      <LoomSurface className="project-loom" />
     </SurfaceFrame>
   );
 });

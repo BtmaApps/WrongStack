@@ -3,7 +3,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { resolveWstackPaths } from '@wrongstack/core/utils';
 import { SpecStore } from '@wrongstack/sdd';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sddState } from '../src/services/sdd/state.js';
 import { buildSddCommand } from '../src/slash-commands/sdd.js';
 import { createMockTracker, createTestSddSession } from './helpers/sdd-test-helpers.js';
@@ -87,6 +87,24 @@ describe('/sdd task-status subcommands', () => {
     expect(byTitle?.message).toContain('2/2');
   });
 
+  it('done prefers the exact title over an earlier substring match', async () => {
+    const tracker = createMockTracker([
+      ['tests', 'Build UI tests'],
+      ['ui', 'Build UI'],
+    ]);
+    await build().run('done Build UI');
+    expect(tracker.getAllNodes({ status: ['completed'] }).map((node) => node.id)).toEqual(['ui']);
+  });
+
+  it('review prefers a case-insensitive exact title over a shorter task title', async () => {
+    const tracker = createMockTracker([
+      ['ui', 'Build UI'],
+      ['tests', 'Build UI tests'],
+    ]);
+    await build().run('review build ui tests');
+    expect(tracker.getAllNodes({ status: ['review'] }).map((node) => node.id)).toEqual(['tests']);
+  });
+
   it('done reports missing tracker, usage, and unknown tasks', async () => {
     const cmd = build();
     expect((await cmd.run('done 1'))?.message).toBe('No tasks to complete.');
@@ -147,6 +165,38 @@ describe('/sdd task-status subcommands', () => {
     ]);
     const out = await build().run('undo');
     expect(out?.message).toContain('↩ Undo: "Second" back to pending. (1/2');
+  });
+
+  it('undo follows completion order even when both tasks finish in the same millisecond', async () => {
+    const tracker = createMockTracker([
+      ['a', 'Alpha'],
+      ['b', 'Beta'],
+    ]);
+    const cmd = build();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000);
+    try {
+      await cmd.run('done Beta');
+      await cmd.run('done Alpha');
+    } finally {
+      clock.mockRestore();
+    }
+    expect(tracker.getProgress().completed).toBe(2);
+    expect((await cmd.run('undo'))?.message).toContain('"Alpha" back to pending');
+    expect(tracker.getNode('a')?.status).toBe('pending');
+    expect(tracker.getNode('b')?.status).toBe('completed');
+    expect((await cmd.run('undo'))?.message).toContain('"Beta" back to pending');
+  });
+
+  it('undo uses saved completion times when there is no transition history', async () => {
+    const tracker = createMockTracker([
+      ['a', 'Alpha', 'completed'],
+      ['b', 'Beta', 'completed'],
+    ]);
+    for (const node of tracker.getAllNodes()) {
+      node.completedAt = node.id === 'a' ? 2000 : 1000;
+    }
+    expect((await build().run('undo'))?.message).toContain('"Alpha" back to pending');
+    expect(tracker.getNode('b')?.status).toBe('completed');
   });
 
   it('undo reports when nothing is completed', async () => {

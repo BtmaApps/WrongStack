@@ -55,6 +55,14 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
+it('requests the run list on connection when HTTP leaves crypto.randomUUID unavailable', async () => {
+  vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
+  await render('first');
+  expect(req('loom.chat.list')?.['token']).toMatch(
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+  );
+});
+
 it('previews before sending a single launch and isolates the result and approval by conversation', async () => {
   await render('first');
   const firstList = req('loom.chat.list');

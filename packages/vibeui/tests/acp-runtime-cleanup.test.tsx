@@ -29,6 +29,31 @@ afterEach(async () => {
   root = null;
   container = null;
   vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+it('requests ACP options over plain HTTP without crypto.randomUUID', async () => {
+  vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
+  const state = { ...initialState(), provider: 'acp', model: 'm1' };
+  const send = vi.fn(() => true);
+  const subscribe = () => vi.fn();
+  await act(async () => {
+    root?.render(<AcpRuntime state={state} disabled={false} send={send} subscribe={subscribe} />);
+  });
+  const details = container?.querySelector('details');
+  if (!details) throw new Error('Missing ACP runtime controls');
+  await act(async () => {
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+  });
+  expect(container?.textContent).not.toContain('randomUUID');
+  expect(send).toHaveBeenCalledWith('acp.config_options', {
+    agentId: 'm1',
+    values: {},
+    requestId: expect.stringMatching(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    ),
+  });
 });
 
 describe('AcpRuntime request cleanup', () => {

@@ -8,6 +8,7 @@ import type {
 } from '@wrongstack/webui-protocol';
 import { useEffect, useRef, useState } from 'react';
 import { errorText } from '../lib/error-text';
+import { clientId } from '../lib/ids';
 import type { SessionState } from '../lib/session';
 
 const EFFORT_CATEGORIES = new Set([
@@ -113,7 +114,7 @@ export function AcpRuntime({
   }, [state.id, state.model]);
   const request = (type: string, payload: Record<string, unknown>, reply: string) =>
     new Promise<Record<string, unknown>>((resolve, reject) => {
-      const requestId = crypto.randomUUID();
+      const requestId = clientId();
       let settled = false;
       const cleanup = () => {
         if (settled) return false;

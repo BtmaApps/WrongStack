@@ -8,6 +8,7 @@ import {
 import { Workflow } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { displayDecimal, useAppTranslation } from '../lib/i18n';
+import { safeId } from '../lib/utils';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
 import { LOOM_CHAT_COMMAND, type LoomChatDraft } from './loom-chat-command';
@@ -103,7 +104,7 @@ function ConversationLoom({
   }, [runs]);
   const submitted = useRef<{ requestId: string; signature: string } | null>(null);
   const list = () => {
-    const token = globalThis.crypto.randomUUID();
+    const token = safeId();
     tokens.current.list = token;
     send('loom.chat.list', { sessionId, token });
   };
@@ -112,7 +113,7 @@ function ConversationLoom({
     setCatalog(null);
     setPipeline(null);
     delete tokens.current.pipeline;
-    const token = globalThis.crypto.randomUUID();
+    const token = safeId();
     tokens.current.catalog = token;
     send('loom.state.get', { token });
   }, [send]);
@@ -123,7 +124,7 @@ function ConversationLoom({
       setPipeline(null);
       delete tokens.current.pipeline;
       if (!next) return;
-      const token = globalThis.crypto.randomUUID();
+      const token = safeId();
       tokens.current.pipeline = token;
       send('loom.pipeline.get', { ref: next, token });
     },
@@ -254,7 +255,7 @@ function ConversationLoom({
     if (!connected) return;
     const refresh = () => {
       if (tokens.current.start || tokens.current.approve) return;
-      const token = globalThis.crypto.randomUUID();
+      const token = safeId();
       tokens.current.list = token;
       send('loom.chat.list', { sessionId, token });
     };
@@ -363,10 +364,10 @@ function ConversationLoom({
     const requestId =
       submitted.current?.signature === signature
         ? submitted.current.requestId
-        : globalThis.crypto.randomUUID();
+        : safeId();
     submitted.current = { signature, requestId };
     if (dialog) setActivityOpen(true);
-    const token = globalThis.crypto.randomUUID();
+    const token = safeId();
     tokens.current.start = token;
     setPending(true);
     setError('');
@@ -375,7 +376,7 @@ function ConversationLoom({
 
   const approve = (run: LoomChatRun, choice: string) => {
     if (!connected || !run.approval || tokens.current.start || tokens.current.approve) return;
-    const token = globalThis.crypto.randomUUID();
+    const token = safeId();
     tokens.current.approve = token;
     setPending(true);
     setError('');
