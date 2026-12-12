@@ -136,10 +136,8 @@ export function createSessionHandlers(ctx: SessionHandlersContext): SessionRoute
                 await finalizeSession(current);
               }
             }
-            // activateSession cannot fail before replacing the runtime writer:
-            // finalizeSession is best-effort and setSession is synchronous.
-            activated = true;
             await activateSession(next, []);
+            activated = true;
             resetSessionSubagentPolicy(ctx.getAgent?.(next.id)?.ctx ?? ctx.context);
             // Cloned from the leader's Context: its session rules must not come along.
             restoreSessionPermissionOverrides(
@@ -166,7 +164,7 @@ export function createSessionHandlers(ctx: SessionHandlersContext): SessionRoute
                 .catch(() => undefined);
             }
           } catch (err) {
-            if (!activated) {
+            if (!activated && ctx.getSession() !== next) {
               await rollbackClaim?.().catch(() => undefined);
               await next.close().catch(() => undefined);
               await store.delete(next.id).catch(() => undefined);
