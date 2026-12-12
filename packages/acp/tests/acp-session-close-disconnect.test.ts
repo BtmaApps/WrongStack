@@ -1,41 +1,46 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ACPClientTransport } from '../src/agent/client-transport.js';
 import { ACPSession } from '../src/client/acp-session.js';
+import type { ACPMessage } from '../src/types/acp-messages.js';
 
 describe('ACPSession.close transport disconnect (F3124)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('settles close() immediately when transport closes during session/close without a reply', async () => {
-    let msgHandler: ((m: unknown) => void) | undefined;
+    let msgHandler: ((m: ACPMessage) => void) | undefined;
     let closeHandler: ((r: string) => void) | undefined;
+    let closeRequested = false;
     let stopped = false;
 
-    const transport = {
+    const transport: ACPClientTransport = {
       async start() {},
-      async send(msg: { id?: number; method?: string }) {
-        if (msg.method === 'initialize') {
+      async send({ method, id }) {
+        if (method === 'initialize') {
           queueMicrotask(() =>
             msgHandler?.({
-              jsonrpc: '2.0',
-              id: msg.id,
+              method,
+              id,
               result: {
                 protocolVersion: 1,
                 agentCapabilities: { sessionCapabilities: { close: {} } },
               },
             }),
           );
-        } else if (msg.method === 'session/new') {
-          queueMicrotask(() =>
-            msgHandler?.({ jsonrpc: '2.0', id: msg.id, result: { sessionId: 's1' } }),
-          );
-        } else if (msg.method === 'session/close') {
-          queueMicrotask(() => closeHandler?.('WebSocket closed'));
+        } else if (method === 'session/new') {
+          queueMicrotask(() => msgHandler?.({ method, id, result: { sessionId: 's1' } }));
+        } else if (method === 'session/close') {
+          closeRequested = true;
         }
       },
-      onMessage(h: (m: unknown) => void) {
+      onMessage(h) {
         msgHandler = h;
         return () => {
           msgHandler = undefined;
         };
       },
-      onClose(h: (r: string) => void) {
+      onClose(h) {
         closeHandler = h;
         return () => {
           closeHandler = undefined;
@@ -46,20 +51,32 @@ describe('ACPSession.close transport disconnect (F3124)', () => {
       },
     };
 
-    const session = await ACPSession.connect(transport as never, {
+    const session = await ACPSession.connect(transport, {
       command: 'test',
       projectRoot: process.cwd(),
     });
     await session.openSession();
 
+    vi.useFakeTimers();
     let settled = false;
     const closing = session.close({ graceMs: 5_000 }).then(() => {
       settled = true;
     });
-    for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
-    await closing;
+    try {
+      await vi.advanceTimersByTimeAsync(0);
+      expect(closeRequested).toBe(true);
+      expect(settled).toBe(false);
+      expect(stopped).toBe(false);
 
-    expect(settled).toBe(true);
-    expect(stopped).toBe(true);
+      expect(closeHandler).toBeDefined();
+      closeHandler?.('WebSocket closed');
+      await vi.advanceTimersByTimeAsync(0);
+      expect(settled).toBe(true);
+      expect(stopped).toBe(true);
+    } finally {
+      // Only cleanup may expire the grace timer if the disconnect was missed.
+      await vi.runOnlyPendingTimersAsync();
+      await closing;
+    }
   });
 });
