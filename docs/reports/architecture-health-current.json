@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:26:25.326Z",
+  "generatedAt": "2026-12-12T18:28:06.445Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,8 +13,8 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6957,
-    "sourceLines": 1448559,
+    "testFiles": 6958,
+    "sourceLines": 1448562,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
@@ -836,7 +836,7 @@
       "name": "@wrongstack/providers",
       "dir": "packages/providers",
       "sourceFiles": 164,
-      "testFiles": 174,
+      "testFiles": 175,
       "workspaceDependencies": [
         "@wrongstack/contracts",
         "@wrongstack/core"
@@ -850,7 +850,7 @@
         {
           "path": "packages/providers/tsconfig.test.json",
           "error": null,
-          "testFiles": 174
+          "testFiles": 175
         }
       ]
     },
@@ -25919,6 +25919,12 @@
       },
       {
         "file": "packages/providers/tests/subscription-device-auth.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/providers/tests/subscription-oauth-external-401.test.ts",
         "projects": [
           "root-node"
         ]

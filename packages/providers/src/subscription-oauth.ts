@@ -128,7 +128,10 @@ export class SubscriptionOAuthProvider implements Provider {
           expiresAt: Date.parse(credential.expiresAt!),
         }),
         applyTokens: (_derived, credential) => {
-          this.credential = { ...credential };
+          this.credential = {
+            ...credential,
+            refreshToken: credential.refreshToken ?? this.credential.refreshToken,
+          };
           this.assertPermission();
           this.inner = this.transport();
         },
