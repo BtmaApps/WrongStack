@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:40:08.663Z",
+  "generatedAt": "2026-12-12T18:41:17.106Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,7 +13,7 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6966,
+    "testFiles": 6967,
     "sourceLines": 1448608,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
@@ -1023,7 +1023,7 @@
       "name": "@wrongstack/security-scanner",
       "dir": "packages/security-scanner",
       "sourceFiles": 21,
-      "testFiles": 46,
+      "testFiles": 47,
       "workspaceDependencies": [
         "@wrongstack/contracts",
         "@wrongstack/core"
@@ -1037,7 +1037,7 @@
         {
           "path": "packages/security-scanner/tsconfig.test.json",
           "error": null,
-          "testFiles": 46
+          "testFiles": 47
         }
       ]
     },
@@ -28793,6 +28793,12 @@
       },
       {
         "file": "packages/security-scanner/tests/json-extractor-branches.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/security-scanner/tests/npmrc-credentials.test.ts",
         "projects": [
           "root-node"
         ]

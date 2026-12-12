@@ -76,7 +76,7 @@ export function getSecretPatterns(stack: TechStack): SecurityPattern[] {
         name: 'npmrc Credentials',
         severity: 'high',
         description: 'Detects auth tokens in .npmrc files',
-        patterns: [/:\/\/[^/]+\/:_authToken\s*=\s*[^\s]+/g],
+        patterns: [/(?:https?:)?\/\/[^\s]+?:_authToken\s*=\s*[^\s]+/g],
         fileExtensions: ['.npmrc'],
         falsePositiveMarkers: ['${', '$AUTH_TOKEN'],
         remediation:
