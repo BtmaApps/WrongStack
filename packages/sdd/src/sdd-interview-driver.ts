@@ -212,8 +212,8 @@ export class SddInterviewDriver {
         JSON.stringify(currentSpec.requirements) !== JSON.stringify(spec.requirements) ||
         JSON.stringify(currentSpec.sections) !== JSON.stringify(spec.sections);
       if (isNewOrUpdated) {
-        this.graph = undefined;
-        this.tracker = undefined;
+        this.graph = null;
+        this.tracker = null;
         this.builder.setSpec(spec);
         await this.persistSpec(spec);
         result.specDetected = true;
