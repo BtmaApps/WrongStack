@@ -54,7 +54,13 @@ function protectManagedBranches(
 
 export async function cleanupAllManaged(ctx: ManagedOpsContext): Promise<{ removed: number }> {
   const root = resolve(ctx.worktreesRoot);
-  const preExistingHandles = new Map(ctx.handles);
+  // Snapshot settled handles present when cleanup starts; skip in-flight
+  // `'allocating'` handles whose checkouts are not yet on disk so they are
+  // never evicted or stripped of their branch/slug mid-allocation.
+  const preExistingHandles = new Map<string, WorktreeHandle>();
+  for (const [ownerId, h] of ctx.handles) {
+    if (h.status !== 'allocating') preExistingHandles.set(ownerId, h);
+  }
   let removed = 0;
   const failedDirs = new Set<string>();
   const survivingBranches = new Set<string>();

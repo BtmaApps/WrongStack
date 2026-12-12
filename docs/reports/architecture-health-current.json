@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:34:43.190Z",
+  "generatedAt": "2026-12-12T18:35:58.109Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,8 +13,8 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6962,
-    "sourceLines": 1448594,
+    "testFiles": 6963,
+    "sourceLines": 1448600,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
@@ -1327,7 +1327,7 @@
       "name": "@wrongstack/worktree",
       "dir": "packages/worktree",
       "sourceFiles": 10,
-      "testFiles": 16,
+      "testFiles": 17,
       "workspaceDependencies": [
         "@wrongstack/contracts",
         "@wrongstack/core"
@@ -1341,7 +1341,7 @@
         {
           "path": "packages/worktree/tsconfig.test.json",
           "error": null,
-          "testFiles": 16
+          "testFiles": 17
         }
       ]
     },
@@ -42943,6 +42943,12 @@
         "file": "packages/webui/tests/ws-client-queue-nan.test.ts",
         "projects": [
           "webui-jsdom"
+        ]
+      },
+      {
+        "file": "packages/worktree/tests/cleanup-allocating-handle.test.ts",
+        "projects": [
+          "root-node"
         ]
       },
       {
