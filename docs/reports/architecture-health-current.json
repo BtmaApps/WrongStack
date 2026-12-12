@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:21:19.557Z",
+  "generatedAt": "2026-12-12T18:26:25.326Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,8 +13,8 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6956,
-    "sourceLines": 1448558,
+    "testFiles": 6957,
+    "sourceLines": 1448559,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
@@ -378,7 +378,7 @@
       "name": "@wrongstack/coordination",
       "dir": "packages/coordination",
       "sourceFiles": 196,
-      "testFiles": 255,
+      "testFiles": 256,
       "workspaceDependencies": [
         "@wrongstack/agent-catalog",
         "@wrongstack/contracts",
@@ -396,7 +396,7 @@
         {
           "path": "packages/coordination/tsconfig.test.json",
           "error": null,
-          "testFiles": 255
+          "testFiles": 256
         }
       ]
     },
@@ -12767,6 +12767,12 @@
       },
       {
         "file": "packages/coordination/tests/sqlite-mailbox-ttl-expiry.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/coordination/tests/sqlite-mailbox-tx-depth.test.ts",
         "projects": [
           "root-node"
         ]
@@ -44673,7 +44679,7 @@
     },
     {
       "file": "packages/coordination/src/sqlite-mailbox.ts",
-      "lines": 759,
+      "lines": 760,
       "relativeImports": 14
     },
     {

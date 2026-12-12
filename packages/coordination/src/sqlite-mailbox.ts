@@ -156,8 +156,9 @@ export class SqliteMailbox implements Mailbox {
 
   private transaction<T>(run: () => T): T {
     if (this.transactionDepth > 0) {
-      const savepoint = `sp_${this.transactionDepth++}`;
+      const savepoint = `sp_${this.transactionDepth}`;
       this.db.exec(`SAVEPOINT ${savepoint}`);
+      this.transactionDepth++;
       try {
         const result = run();
         this.db.exec(`RELEASE ${savepoint}`);
@@ -175,8 +176,8 @@ export class SqliteMailbox implements Mailbox {
       }
     }
 
-    this.transactionDepth++;
     this.db.exec('BEGIN IMMEDIATE');
+    this.transactionDepth++;
     try {
       const result = run();
       this.db.exec('COMMIT');

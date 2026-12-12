@@ -87,7 +87,7 @@
       "relativeImports": 4
     },
     "packages/coordination/src/sqlite-mailbox.ts": {
-      "lines": 759,
+      "lines": 760,
       "relativeImports": 14
     },
     "packages/coordination/src/subagent-budget.ts": {
