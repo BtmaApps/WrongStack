@@ -610,35 +610,37 @@ export class BrowserSessionManager {
     if (this.disposed) throw new Error('browser: session manager is disposed');
     if (this.browser?.isConnected()) return this.browser;
     if (!this.launching) {
-      this.launching = this.launcher(this.headless).then((browser) => {
-        if (this.disposed) {
-          void browser.close().catch(() => undefined);
-          throw new Error('browser: session manager is disposed');
-        }
-        this.browser = browser;
-        browser.on('disconnected', () => {
-          if (this.browser === browser) this.browser = undefined;
-          for (const [id, session] of this.sessions) {
-            if (session.context.browser() === browser) this.sessions.delete(id);
+      const pending = this.launcher(this.headless)
+        .then((browser) => {
+          if (this.disposed) {
+            void browser.close().catch(() => undefined);
+            throw new Error('browser: session manager is disposed');
           }
+          this.browser = browser;
+          browser.on('disconnected', () => {
+            if (this.browser === browser) this.browser = undefined;
+            for (const [id, session] of this.sessions) {
+              if (session.context.browser() === browser) this.sessions.delete(id);
+            }
+          });
+          return browser;
+        })
+        .finally(() => {
+          if (this.launching === pending) this.launching = undefined;
         });
-        return browser;
-      });
+      this.launching = pending;
     }
-    try {
-      return await abortable(
-        signal,
-        () => this.launching!,
-        async () => {
-          // Wait for the launch to land so a late browser is not orphaned, but
-          // do not close it here: other openers may share it. open() reclaims
-          // an idle browser once the last opener has finished.
-          await this.launching?.catch(() => undefined);
-        },
-      );
-    } finally {
-      this.launching = undefined;
-    }
+    const launchPromise = this.launching;
+    return await abortable(
+      signal,
+      () => launchPromise,
+      async () => {
+        // Wait for the launch to land so a late browser is not orphaned, but
+        // do not close it here: other openers may share it. open() reclaims
+        // an idle browser once the last opener has finished.
+        await launchPromise.catch(() => undefined);
+      },
+    );
   }
 
   private requireOwned(id: string, ownerId: string): LiveSession {
