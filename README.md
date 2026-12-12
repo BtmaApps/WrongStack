@@ -55,7 +55,15 @@ suite. Memory, tools, providers, permissions, and the multi-agent runtime are al
 first-party and work together, on your machine, with no upstream agent to phone
 home to.
 
-### What's new in 1.8.9
+### What's new in 1.8.10
+
+- **Plain-HTTP fixes:** Loom in chat and VibeUI's ACP controls work when WebUI
+  is opened from a LAN or Tailscale address.
+- **`/sdd` precision:** task commands prefer an exact title, and `/sdd undo`
+  reverts the most recent completion.
+- **Desktop Loom graph:** nodes, edges and controls follow the active theme.
+
+### Also new since 1.8.4
 
 - **Reliable resume:** resumed conversations keep their model, worker settings,
   earlier workers and unfinished delegations, and worker messages stay out of
@@ -64,9 +72,6 @@ home to.
   engines save their work and stop. Terminal sessions stay available.
 - **New ChatGPT models sooner:** the curated model list can raise the Codex
   client version, and gpt-6.3-astra is listed for ChatGPT accounts.
-
-### Also new since 1.8.4
-
 - **Loom Run and Results:** choose a pipeline from **Loom → Run** in WebUI or
   Desktop, then follow its live progress and final output in **Results**.
 - **Local output cap:** `wstack auth local --max-output <tokens>` limits how
@@ -85,10 +90,11 @@ home to.
 - **Accessibility:** `--screen-reader` switches to a plain-text REPL with no
   ANSI controls or screen clears.
 
-See the [1.8.9 release notes](docs/releases/1.8.9.md), the
-[1.8.8](docs/releases/1.8.8.md), [1.8.7](docs/releases/1.8.7.md),
-[1.8.6](docs/releases/1.8.6.md) and [1.8.5](docs/releases/1.8.5.md) notes, and
-the [historical changelog](CHANGELOG.md).
+See the [1.8.10 release notes](docs/releases/1.8.10.md), the
+[1.8.9](docs/releases/1.8.9.md), [1.8.8](docs/releases/1.8.8.md),
+[1.8.7](docs/releases/1.8.7.md), [1.8.6](docs/releases/1.8.6.md) and
+[1.8.5](docs/releases/1.8.5.md) notes, and the
+[historical changelog](CHANGELOG.md).
 
 > **New here?** Jump to [Install](#install) → [Quick start](#quick-start).
 > **Already running it?** Keep current with [`wstack update`](#staying-current).
