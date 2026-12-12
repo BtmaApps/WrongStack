@@ -237,7 +237,12 @@ export class AISpecBuilder {
    * Set the generated specification and move to spec_review phase.
    */
   setSpec(spec: Specification): void {
+    const prevId = this.session.spec?.id;
     this.session.spec = spec;
+    if (prevId !== spec.id) {
+      delete this.session.taskGraphId;
+      delete this.session.implementation;
+    }
     this.session.phase = 'spec_review';
     this.session.updatedAt = Date.now();
     this.autoSave();
