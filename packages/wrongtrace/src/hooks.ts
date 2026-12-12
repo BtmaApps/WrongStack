@@ -326,8 +326,9 @@ async function settleWithin(work: Set<Promise<unknown>>, ms: number): Promise<vo
  * A claim belongs to the session that took it: another session's skipped
  * PostToolUse on the same path must not release it.
  */
-function claimKey(input: WrongTraceHookInput, path: string): string {
-  return input.sessionId ? `${input.sessionId}\0${path}` : path;
+function claimKey(input: WrongTraceHookInput, path: string, fallbackSessionId: string): string {
+  const sid = input.sessionId || fallbackSessionId;
+  return sid ? `${sid}\0${path}` : path;
 }
 
 function acquireLock(counters: Map<string, number>, path: string): void {
@@ -372,8 +373,9 @@ export function createWrongTraceHookPair(
       const target = targetPathOf(input.toolInput);
       if (!target) return undefined;
       const path = absoluteTarget(target, opts);
-      const owner = `wrongstack:${input.sessionId || sessionId()}`;
-      const key = claimKey(input, path);
+      const sid = input.sessionId || sessionId();
+      const owner = `wrongstack:${sid}`;
+      const key = claimKey(input, path, sid);
       const counters = countersFor(input);
 
       // The host may stop waiting for this hook (its timeout) while the daemon
@@ -468,7 +470,7 @@ export function createWrongTraceHookPair(
       // would let one executor free another's active lock. Reference counts:
       // the daemon unlock happens only when the LAST sibling release lands.
       if (!path) return;
-      const key = claimKey(input, path);
+      const key = claimKey(input, path, sessionId());
       const counters = countersFor(input);
       const inFlight = pendingFor(counters).get(key);
       if (inFlight) await settleWithin(inFlight, CLAIM_SETTLE_MS);

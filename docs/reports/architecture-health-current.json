@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:33:33.959Z",
+  "generatedAt": "2026-12-12T18:34:43.190Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,14 +13,14 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6961,
-    "sourceLines": 1448592,
+    "testFiles": 6962,
+    "sourceLines": 1448594,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
     "runtimeModuleCycles": 0,
     "typeModuleCycles": 1,
-    "testsWithoutTypecheck": 34,
+    "testsWithoutTypecheck": 35,
     "testsWithMultipleTypechecks": 0,
     "testOnlyExports": 1132
   },
@@ -1368,7 +1368,7 @@
       "name": "@wrongstack/wrongtrace",
       "dir": "packages/wrongtrace",
       "sourceFiles": 11,
-      "testFiles": 21,
+      "testFiles": 22,
       "workspaceDependencies": [],
       "tsconfigs": [
         {
@@ -43192,6 +43192,12 @@
         ]
       },
       {
+        "file": "packages/wrongtrace/tests/hooks-claimkey-refcount.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
         "file": "packages/wrongtrace/tests/wrongtrace-timeout-nan.test.ts",
         "projects": [
           "root-node"
@@ -43426,6 +43432,13 @@
       },
       {
         "file": "packages/codebase/tests/yaml-parser-block-scalar.test.ts",
+        "runtimeProjects": [
+          "root-node"
+        ],
+        "typecheckProjects": []
+      },
+      {
+        "file": "packages/wrongtrace/tests/hooks-claimkey-refcount.test.ts",
         "runtimeProjects": [
           "root-node"
         ],
