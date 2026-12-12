@@ -193,6 +193,7 @@ export class PhaseOrchestrator {
 
       const batch = readyPhases.slice(0, this.opts.maxConcurrentPhases);
       await Promise.all(batch.map((p) => this.startPhase(p)));
+      if (this.opts.stopOnFailure && this.graph.failedPhaseIds.length > 0) break;
 
       // Apply phase delay.
       if (this.opts.phaseDelayMs > 0) {
@@ -213,7 +214,6 @@ export class PhaseOrchestrator {
     await this.drainMerges();
 
     if (this.stopped) return 'done';
-    if (this.hasReopenedWork()) return 'reopened';
 
     // start() owns the complete scheduling lifecycle. Once every runnable
     // phase and queued merge has settled, publish exactly one terminal event
@@ -223,6 +223,8 @@ export class PhaseOrchestrator {
       if (failedPhase) this.onGraphFailed(failedPhase);
       return 'done';
     }
+
+    if (this.hasReopenedWork()) return 'reopened';
 
     if (this.isComplete()) {
       if (!(await this.runFinalVerification())) return 'done';

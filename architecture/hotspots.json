@@ -143,7 +143,7 @@
       "relativeImports": 3
     },
     "packages/goal/src/phase-orchestrator.ts": {
-      "lines": 737,
+      "lines": 739,
       "relativeImports": 10
     },
     "packages/hq/src/commands.ts": {
