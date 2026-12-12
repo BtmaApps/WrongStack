@@ -93,8 +93,8 @@ export class OffsetStore {
    * Persist an offset value using an atomic write (temp file + rename).
    * Creates the parent directory on first call.
    */
-  write(offset: number): void {
-    if (!this.path || !Number.isSafeInteger(offset) || offset < 0) return;
+  write(offset: number): boolean {
+    if (!this.path || !Number.isSafeInteger(offset) || offset < 0) return false;
 
     mkdirSync(dirname(this.path), { recursive: true });
 
@@ -123,6 +123,7 @@ export class OffsetStore {
     }
     try {
       renameSync(tmp, this.path);
+      return true;
     } catch {
       // If rename fails (e.g. cross-device on some setups), clean up the temp
       // file so we don't leak it. The caller can retry on the next poll cycle.
@@ -131,6 +132,7 @@ export class OffsetStore {
       } catch {
         // Temp file removal is best-effort.
       }
+      return false;
     }
   }
 }

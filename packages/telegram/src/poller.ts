@@ -262,8 +262,10 @@ export class Poller {
     if (!this.offsetStore) return;
     const targetOffset = this.offset;
     try {
-      this.offsetStore.write(targetOffset);
-      this.persistedOffset = Math.max(this.persistedOffset, targetOffset);
+      const persisted = this.offsetStore.write(targetOffset) as boolean | undefined;
+      if (persisted !== false) {
+        this.persistedOffset = Math.max(this.persistedOffset, targetOffset);
+      }
     } catch (err) {
       this.log.debug(`Failed to persist Telegram offset: ${err}`);
     }
