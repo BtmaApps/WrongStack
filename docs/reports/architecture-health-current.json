@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:46:10.640Z",
+  "generatedAt": "2026-12-12T18:47:18.994Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,8 +13,8 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6969,
-    "sourceLines": 1448608,
+    "testFiles": 6970,
+    "sourceLines": 1448610,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
@@ -1260,7 +1260,7 @@
       "name": "@wrongstack/webui-protocol",
       "dir": "packages/webui-protocol",
       "sourceFiles": 34,
-      "testFiles": 25,
+      "testFiles": 26,
       "workspaceDependencies": [
         "@wrongstack/contracts",
         "@wrongstack/core",
@@ -1275,7 +1275,7 @@
         {
           "path": "packages/webui-protocol/tsconfig.test.json",
           "error": null,
-          "testFiles": 25
+          "testFiles": 26
         }
       ]
     },
@@ -36215,6 +36215,12 @@
       },
       {
         "file": "packages/webui-protocol/tests/message-catalogs.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/webui-protocol/tests/negotiate-non-array-capabilities.test.ts",
         "projects": [
           "root-node"
         ]

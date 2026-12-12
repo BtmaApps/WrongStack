@@ -104,7 +104,9 @@ export function negotiateProtocol(peer: ProtocolAdvertisement): ProtocolNegotiat
   const version = legacyPeer
     ? SURFACE_PROTOCOL_VERSION
     : Math.min(peerVersion, SURFACE_PROTOCOL_VERSION);
-  const advertised = new Set(peer.protocolCapabilities ?? []);
+  const advertised = new Set(
+    Array.isArray(peer.protocolCapabilities) ? peer.protocolCapabilities : [],
+  );
   return {
     compatible,
     legacyPeer,
