@@ -131,7 +131,7 @@ function authorizationGuard(facts: TransitionFacts): TransitionDecision | undefi
       'The active plan version must be approved before authorization.',
     );
   }
-  if (facts.authorization === 'none') {
+  if (facts.authorization !== 'automatic' && facts.authorization !== 'human') {
     return reject('authorization_missing', 'No automatic or human authorization is present.');
   }
   if (facts.authorization === 'automatic' && !facts.withinAutonomyEnvelope) {

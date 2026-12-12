@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:35:58.109Z",
+  "generatedAt": "2026-12-12T18:37:13.576Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,7 +13,7 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6963,
+    "testFiles": 6964,
     "sourceLines": 1448600,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
@@ -515,7 +515,7 @@
       "name": "@wrongstack/governance",
       "dir": "packages/governance",
       "sourceFiles": 45,
-      "testFiles": 47,
+      "testFiles": 48,
       "workspaceDependencies": [
         "@wrongstack/persistence"
       ],
@@ -528,7 +528,7 @@
         {
           "path": "packages/governance/tsconfig.test.json",
           "error": null,
-          "testFiles": 47
+          "testFiles": 48
         }
       ]
     },
@@ -19025,6 +19025,12 @@
       },
       {
         "file": "packages/governance/tests/task-contract.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/governance/tests/transition-auth-failclosed.test.ts",
         "projects": [
           "root-node"
         ]
