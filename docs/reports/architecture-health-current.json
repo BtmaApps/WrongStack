@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T18:29:51.331Z",
+  "generatedAt": "2026-12-12T18:33:33.959Z",
   "scope": {
     "workspaceRoots": [
       "packages",
@@ -13,8 +13,8 @@
   "summary": {
     "packages": 52,
     "sourceFiles": 6990,
-    "testFiles": 6959,
-    "sourceLines": 1448578,
+    "testFiles": 6961,
+    "sourceLines": 1448592,
     "workspaceEdges": 274,
     "moduleEdges": 20700,
     "nonCommandSlashImports": 0,
@@ -208,7 +208,7 @@
       "name": "@wrongstack/chronicle",
       "dir": "packages/chronicle",
       "sourceFiles": 54,
-      "testFiles": 72,
+      "testFiles": 73,
       "workspaceDependencies": [
         "@wrongstack/contracts",
         "@wrongstack/core",
@@ -224,7 +224,7 @@
         {
           "path": "packages/chronicle/tsconfig.test.json",
           "error": null,
-          "testFiles": 72
+          "testFiles": 73
         }
       ]
     },
@@ -585,7 +585,7 @@
       "name": "@wrongstack/kanban",
       "dir": "packages/kanban",
       "sourceFiles": 111,
-      "testFiles": 136,
+      "testFiles": 137,
       "workspaceDependencies": [
         "@wrongstack/persistence",
         "@wrongstack/primitives"
@@ -599,7 +599,7 @@
         {
           "path": "packages/kanban/tsconfig.test.json",
           "error": null,
-          "testFiles": 136
+          "testFiles": 137
         }
       ]
     },
@@ -5939,6 +5939,12 @@
       },
       {
         "file": "packages/chronicle/tests/journal-hardening.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/chronicle/tests/journal-rotated-recovery.test.ts",
         "projects": [
           "root-node"
         ]
@@ -21113,6 +21119,12 @@
       },
       {
         "file": "packages/kanban/tests/task-activity.test.ts",
+        "projects": [
+          "root-node"
+        ]
+      },
+      {
+        "file": "packages/kanban/tests/task-classifier-retry.test.ts",
         "projects": [
           "root-node"
         ]

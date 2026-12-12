@@ -83,7 +83,10 @@ function classifyQueueBucket(
     return classification('running_no_lease', reasons, { claimable: false, managedStage });
   }
 
-  if (assignment?.status === 'queued' || assignment?.status === 'assigned') {
+  const hasExecutionOwner = Boolean(
+    assignment?.agentId || assignment?.subagentId || assignment?.runTaskId,
+  );
+  if (assignment?.status === 'queued' || (assignment?.status === 'assigned' && hasExecutionOwner)) {
     if (isLeaseExpired(assignment.leaseExpiresAt, now)) {
       reasons.push(`${assignment.status} assignment lease has expired.`);
       return classification('queued_expired', reasons, { claimable: false, managedStage });

@@ -353,7 +353,18 @@ export class ChronicleJournal {
     const latest = files[files.length - 1] ?? this.basePath;
     this.partitionIndex = partitionIndex(latest, this.basePath);
     const state = await readLastEntryState(latest);
-    const entry = state.entry;
+    let entry = state.entry;
+    // If a newly rotated partition is empty or holds only a torn fragment,
+    // recover the hash-chain anchor from the nearest earlier partition.
+    if (!entry && files.length > 1) {
+      for (let i = files.length - 2; i >= 0; i--) {
+        const prior = await readLastEntryState(files[i]!);
+        if (prior.entry) {
+          entry = prior.entry;
+          break;
+        }
+      }
+    }
     // A non-empty active partition already carries the latest sequence and
     // hash-chain anchor. The retention checkpoint is only needed when no
     // retained event exists, so avoid opening (or probing for) the sidecar on
