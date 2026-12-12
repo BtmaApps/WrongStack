@@ -108,7 +108,9 @@ export class LSPRegistry {
   /** Start only servers whose languages actually exist in this project. */
   async ensureProjectServersReady(signal?: AbortSignal): Promise<void> {
     if (this.autoStart !== 'lazy') return;
+    const gen = this.generation;
     const languages = await detectProjectLanguages(this.cwd, this.cfg.servers);
+    if (this.generation !== gen) return;
     await Promise.all(
       this.list()
         .filter(
@@ -119,6 +121,10 @@ export class LSPRegistry {
         .map(async (server) => {
           try {
             await server.start(signal);
+            if (this.generation !== gen) {
+              await server.shutdown().catch(() => undefined);
+              return;
+            }
             await this.tracker.reopenForServer(server);
           } catch (err) {
             this.ctx.log.warn(`LSP ${server.name} failed to start`, err);
